@@ -1,9 +1,10 @@
 ﻿using System;
+using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using WebBanDoAnOnline.Controllers;
 using WebBanDoAnOnline.Models;
-using System.Linq;
+using WebBanDoAnOnline.Repositories;
 
 public class GioHangController : BaseController
 {
@@ -176,5 +177,17 @@ public class GioHangController : BaseController
         if (disposing)
             _db.Dispose();
         base.Dispose(disposing);
+    }
+    private readonly IGioHangRepository _repo;
+
+    // Dùng khi chạy web thật (ASP.NET MVC)
+    public GioHangController() : this(new GioHangRepository())
+    {
+    }
+
+    // Dùng khi chạy Unit Test
+    public GioHangController(IGioHangRepository repo)
+    {
+        _repo = repo;
     }
 }
