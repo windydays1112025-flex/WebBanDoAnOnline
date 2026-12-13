@@ -4,9 +4,11 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using WebBanDoAnOnline.Models;
+using WebBanDoAnOnline.Security;
 
 namespace WebBanDoAnOnline.Controllers
 {
+    [RequirePermission(Permissions.ReviewManage)]
     public class AdminDanhGiaController : BaseAdminController
     {
         // GET: AdminDanhGia

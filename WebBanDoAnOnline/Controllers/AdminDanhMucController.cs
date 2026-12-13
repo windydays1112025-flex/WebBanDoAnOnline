@@ -8,6 +8,7 @@ using System.IO;
 
 namespace WebBanDoAnOnline.Controllers
 {
+    [RequirePermission(Permissions.CategoryManage)]
     public class AdminDanhMucController : BaseAdminController
     {
 

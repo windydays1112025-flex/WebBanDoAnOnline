@@ -40,6 +40,11 @@ namespace WebBanDoAnOnline.Controllers
 
             Session["TaiKhoan"] = tk;
 
+            // Kiểm tra quyền vào trang Admin thay vì hardcode chuỗi VaiTro
+            if (PermissionHelper.Has(Permissions.AdminAccess))
+            {
+                return RedirectToAction("Index", "Admin");
+            }
             // Phân quyền sau đăng nhập
             if (tk.VaiTro == "Quản lý" || tk.VaiTro == "Nhân viên")
             {
