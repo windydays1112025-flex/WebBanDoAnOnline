@@ -225,32 +225,46 @@
             </a>
 
             <div class="menu-label">Quản lý</div>
-            <a href="@Url.Action("Index", "AdminDonHang")"
-               class="@(currentController == "AdminDonHang" ? "active" : "")">
-                <i class="fa-solid fa-receipt"></i> Đơn hàng
-            </a>
 
-            <a href="@Url.Action("Index", "AdminSanPham")"
-               class="@(currentController == "AdminSanPham" ? "active" : "")">
-                <i class="fa-solid fa-bowl-food"></i> Sản phẩm
-            </a>
+            @if (PermissionHelper.Has(Permissions.OrderView))
+            {
+                <a href="@Url.Action("Index", "AdminDonHang")"
+                   class="@(currentController == "AdminDonHang" ? "active" : "")">
+                    <i class="fa-solid fa-receipt"></i> Đơn hàng
+                </a>
+            }
 
-            <a href="@Url.Action("Index", "AdminDanhMuc")"
-               class="@(currentController == "AdminDanhMuc" ? "active" : "")">
-                <i class="fa-solid fa-list"></i> Danh mục
-            </a>
+            @if (PermissionHelper.Has(Permissions.ProductManage))
+            {
+                <a href="@Url.Action("Index", "AdminSanPham")"
+                   class="@(currentController == "AdminSanPham" ? "active" : "")">
+                    <i class="fa-solid fa-bowl-food"></i> Sản phẩm
+                </a>
+            }
 
-            <a href="@Url.Action("Index", "AdminTaiKhoan")"
-               class="@(currentController == "AdminTaiKhoan" ? "active" : "")">
-                <i class="fa-solid fa-users"></i> Tài khoản
-            </a>
+            @if (PermissionHelper.Has(Permissions.CategoryManage))
+            {
+                <a href="@Url.Action("Index", "AdminDanhMuc")"
+                   class="@(currentController == "AdminDanhMuc" ? "active" : "")">
+                    <i class="fa-solid fa-list"></i> Danh mục
+                </a>
+            }
 
-            <a href="@Url.Action("Index", "AdminDanhGia")"
-               class="@(currentController == "AdminDanhGia" ? "active" : "")">
-                <i class="fa-solid fa-star"></i> Đánh giá
-            </a>
+            @if (PermissionHelper.Has(Permissions.AccountView))
+            {
+                <a href="@Url.Action("Index", "AdminTaiKhoan")"
+                   class="@(currentController == "AdminTaiKhoan" ? "active" : "")">
+                    <i class="fa-solid fa-users"></i> Tài khoản
+                </a>
+            }
 
-            
+            @if (PermissionHelper.Has(Permissions.ReviewManage))
+            {
+                <a href="@Url.Action("Index", "AdminDanhGia")"
+                   class="@(currentController == "AdminDanhGia" ? "active" : "")">
+                    <i class="fa-solid fa-star"></i> Đánh giá
+                </a>
+            }
 
             <div class="menu-label">Hệ thống</div>
             <a href="@Url.Action("Index", "Home")" target="_blank">

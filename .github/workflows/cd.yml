@@ -1,0 +1,82 @@
+name: CD - Build & Package
+
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài đặt .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Cài đặt NuGet CLI
+        uses: nuget/setup-nuget@v2
+
+      - name: Cài đặt MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            packages
+            ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/packages.config', '**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Khôi phục thư viện
+        run: |
+          nuget restore WebBanDoAnOnline-master.sln
+          dotnet restore MyTest/MyTest.csproj
+
+      - name: Build và chạy Unit Test
+        run: |
+          msbuild WebBanDoAnOnline-master.sln /p:Configuration=Release /p:Platform="Any CPU" /m
+          dotnet test MyTest/MyTest.csproj --configuration Release --no-build --verbosity normal
+
+  package:
+    needs: test
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài đặt NuGet CLI
+        uses: nuget/setup-nuget@v2
+
+      - name: Cài đặt MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/packages.config', '**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Khôi phục thư viện
+        run: nuget restore WebBanDoAnOnline-master.sln
+
+      - name: Publish ứng dụng Web (Release)
+        run: msbuild WebBanDoAnOnline/WebBanDoAnOnline.csproj /p:Configuration=Release /p:DeployOnBuild=true /p:WebPublishMethod=FileSystem /p:DeleteExistingFiles=true /p:publishUrl="${{ github.workspace }}\publish"
+
+      - name: Đóng gói và lưu Artifact triển khai
+        uses: actions/upload-artifact@v4
+        with:
+          name: WebBanDoAnOnline-publish
+          path: publish/
+          retention-days: 30

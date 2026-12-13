@@ -1,13 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using WebBanDoAnOnline.Models;
-using System.IO;
+using WebBanDoAnOnline.Security;
 
 namespace WebBanDoAnOnline.Controllers
 {
+    [RequirePermission(Permissions.OrderView)]
     public class AdminDonHangController : BaseAdminController
     {
         // ============================================
@@ -59,6 +61,7 @@ namespace WebBanDoAnOnline.Controllers
         // Gọi qua AJAX từ dropdown trong Index.cshtml
         // Trả về JSON, không reload trang
         [HttpPost]
+        [RequirePermission(Permissions.OrderUpdateStatus)]
         public ActionResult CapNhatTrangThai(int id, string trangThaiMoi)
         {
             var donHang = db.DonHangs.FirstOrDefault(x => x.MaDH == id);

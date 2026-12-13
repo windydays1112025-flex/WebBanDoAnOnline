@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using WebBanDoAnOnline.Models;
+using WebBanDoAnOnline.Security;
 
 namespace WebBanDoAnOnline.Controllers
 {
@@ -12,6 +13,7 @@ namespace WebBanDoAnOnline.Controllers
 
 
         // DANH SÁCH
+        [RequirePermission(Permissions.AccountView)]
         public ActionResult Index(string keyword)
         {
             var ds = db.TaiKhoans.AsQueryable();
@@ -31,6 +33,7 @@ namespace WebBanDoAnOnline.Controllers
         }
 
         // BAN
+        [RequirePermission(Permissions.AccountBan)]
         public ActionResult Ban(int id)
         {
             var tk = db.TaiKhoans.FirstOrDefault(x => x.MaTK == id);
@@ -68,6 +71,7 @@ namespace WebBanDoAnOnline.Controllers
         }
 
         // UNBAN
+        [RequirePermission(Permissions.AccountBan)]
         public ActionResult Unban(int id)
         {
             var tk = db.TaiKhoans.FirstOrDefault(x => x.MaTK == id);
@@ -101,6 +105,7 @@ namespace WebBanDoAnOnline.Controllers
         }
 
         // XÓA tk
+        [RequirePermission(Permissions.AccountDelete)]
         public ActionResult Delete(int id)
         {
             var tk = db.TaiKhoans.FirstOrDefault(x => x.MaTK == id);
@@ -135,6 +140,7 @@ namespace WebBanDoAnOnline.Controllers
             return RedirectToAction("Index");
         }
         //THÊM nhân viên
+        [RequirePermission(Permissions.AccountCreateEmployee)]
         public ActionResult CreateNhanVien()
         {
             var currentUser = Session["TaiKhoan"] as TaiKhoan;
@@ -149,6 +155,7 @@ namespace WebBanDoAnOnline.Controllers
         }
 
         [HttpPost]
+        [RequirePermission(Permissions.AccountCreateEmployee)]
         public ActionResult CreateNhanVien(TaiKhoan tk)
         {
             var currentUser = Session["TaiKhoan"] as TaiKhoan;
@@ -198,6 +205,7 @@ if (currentUser == null)
 
 
         //Thêm quản lý
+        [RequirePermission(Permissions.AccountCreateManager)]
         public ActionResult CreateQuanLy()
         {
             var currentUser = Session["TaiKhoan"] as TaiKhoan;
@@ -212,6 +220,7 @@ if (currentUser == null)
         }
 
         [HttpPost]
+        [RequirePermission(Permissions.AccountCreateManager)]
         public ActionResult CreateQuanLy(TaiKhoan tk)
         {
             var currentUser = Session["TaiKhoan"] as TaiKhoan;

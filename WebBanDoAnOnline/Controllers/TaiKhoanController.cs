@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using WebBanDoAnOnline.Models;
+using WebBanDoAnOnline.Security;
 
 namespace WebBanDoAnOnline.Controllers
 {
@@ -39,6 +40,7 @@ namespace WebBanDoAnOnline.Controllers
             }
 
             Session["TaiKhoan"] = tk;
+            Session["Permissions"] = RolePermissionConfig.GetPermissions(tk);
 
             // Kiểm tra quyền vào trang Admin thay vì hardcode chuỗi VaiTro
             if (PermissionHelper.Has(Permissions.AdminAccess))

@@ -26,7 +26,7 @@ public class GioHangController : BaseController
 
         if (gioHang == null)
         {
-            GioHang gh = new GioHang();
+            GioHang gh   = new GioHang();
             gh.MaTK = user.MaTK;
             gh.MaSP = id;
             gh.SoLuong = 1;
