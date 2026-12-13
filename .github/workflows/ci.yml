@@ -1,0 +1,34 @@
+name: CI - Build & Test
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout mã nguồn
+        uses: actions/checkout@v4
+      - name: Cài đặt .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Cài đặt NuGet CLI
+        uses: nuget/setup-nuget@v2
+      - name: Cài đặt MSBuild
+        uses: microsoft/setup-msbuild@v2
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            packages
+            ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/packages.config', '**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+      - name: Khôi phục thư viện (NuGet Restore)
+        run: |
+          nuget restore WebBanDoAnOnline-master.sln
+          dotnet restore MyTest/MyTest.csproj
