@@ -255,8 +255,26 @@ namespace WebBanDoAnOnline.Controllers
             var tk = db.TaiKhoans
                        .FirstOrDefault(x => x.MaTK == user.MaTK);
 
-            tk.HoTen = HoTen;
-            tk.Email = Email;
+            if (tk == null)
+                return RedirectToAction("DangNhap");
+
+            if (string.IsNullOrWhiteSpace(HoTen) ||
+                string.IsNullOrWhiteSpace(Email) ||
+                string.IsNullOrWhiteSpace(SoDienThoai))
+            {
+                ViewBag.ThongBao = "Vui lòng nhập đầy đủ họ tên, email và số điện thoại";
+                return View(tk);
+            }
+
+            SoDienThoai = SoDienThoai.Trim();
+            if (SoDienThoai.Length > 15)
+            {
+                ViewBag.ThongBao = "Số điện thoại tối đa 15 ký tự";
+                return View(tk);
+            }
+
+            tk.HoTen = HoTen.Trim();
+            tk.Email = Email.Trim();
             tk.SoDienThoai = SoDienThoai;
             tk.LastEdit_at = DateTime.Now;
 

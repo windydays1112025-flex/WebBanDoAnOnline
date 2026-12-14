@@ -16,7 +16,7 @@ namespace WebBanDoAnOnline.Controllers
         [RequirePermission(Permissions.AccountView)]
         public ActionResult Index(string keyword)
         {
-            var ds = db.TaiKhoans.AsQueryable();
+            var ds = db.TaiKhoans.Where(x => x.Delete_at == null);
 
             if (!string.IsNullOrWhiteSpace(keyword))
             {
@@ -134,9 +134,12 @@ namespace WebBanDoAnOnline.Controllers
                 return new HttpStatusCodeResult(403);
             }
 
-            db.TaiKhoans.DeleteOnSubmit(tk);
+            tk.isDelete = 1;
+            tk.Delete_at = DateTime.Now;
+            tk.LastEdit_at = DateTime.Now;
             db.SubmitChanges();
 
+            TempData["Success"] = "Đã xóa tài khoản thành công!";
             return RedirectToAction("Index");
         }
         //THÊM nhân viên
