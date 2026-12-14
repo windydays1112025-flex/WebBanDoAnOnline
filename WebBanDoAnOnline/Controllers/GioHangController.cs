@@ -9,10 +9,11 @@ using WebBanDoAnOnline.Repositories;
 public class GioHangController : BaseController
 {
     // Tạo db riêng cho GioHangController
-    private DataClasses1DataContext _db = new DataClasses1DataContext(
-        System.Configuration.ConfigurationManager
-        .ConnectionStrings["BanDoAnOnlineConnectionString"]
-        .ConnectionString);
+    //private DataClasses1DataContext _db = new DataClasses1DataContext(
+    //    System.Configuration.ConfigurationManager
+    //    .ConnectionStrings["BanDoAnOnlineConnectionString"]
+    //    .ConnectionString);
+    private DataClasses1DataContext _db;
 
     public ActionResult ThemGioHang(int id)
     {
@@ -20,9 +21,10 @@ public class GioHangController : BaseController
         if (user == null)
             return RedirectToAction("DangNhap", "TaiKhoan");
 
-        var gioHang = _db.GioHangs.FirstOrDefault(x =>
-            x.MaTK == user.MaTK &&
-            x.MaSP == id);
+        //var gioHang = _db.GioHangs.FirstOrDefault(x =>
+        //    x.MaTK == user.MaTK &&
+        //    x.MaSP == id);
+        var gioHang = _repo.GetItem(user.MaTK, id);
 
         if (gioHang == null)
         {
@@ -32,14 +34,16 @@ public class GioHangController : BaseController
             gh.SoLuong = 1;
             gh.isDelete = 0;
             gh.Create_at = DateTime.Now;
-            _db.GioHangs.InsertOnSubmit(gh);
+            //_db.GioHangs.InsertOnSubmit(gh);
+            _repo.Add(gh);
         }
         else
         {
             gioHang.SoLuong += 1;
         }
 
-        _db.SubmitChanges();
+        //_db.SubmitChanges();
+        _repo.Save();
         return RedirectToAction("Index", "Menu");
     }
 
@@ -49,10 +53,11 @@ public class GioHangController : BaseController
         if (user == null)
             return RedirectToAction("DangNhap", "TaiKhoan");
 
-        var gioHang = _db.GioHangs
-                         .Where(x => x.MaTK == user.MaTK &&
-                                     x.isDelete != 1)
-                         .ToList();
+        //var gioHang = _db.GioHangs
+        //                 .Where(x => x.MaTK == user.MaTK &&
+        //                             x.isDelete != 1)
+        //                 .ToList();
+        var gioHang = _repo.GetByUser(user.MaTK);
 
         return View(gioHang);
     }
@@ -175,14 +180,19 @@ public class GioHangController : BaseController
     protected override void Dispose(bool disposing)
     {
         if (disposing)
-            _db.Dispose();
+            _db?.Dispose();
         base.Dispose(disposing);
     }
     private readonly IGioHangRepository _repo;
 
     // Dùng khi chạy web thật (ASP.NET MVC)
-    public GioHangController() : this(new GioHangRepository())
+    public GioHangController()
     {
+        _db = new DataClasses1DataContext(
+            System.Configuration.ConfigurationManager
+            .ConnectionStrings["BanDoAnOnlineConnectionString"]
+            .ConnectionString);
+        _repo = new GioHangRepository();
     }
 
     // Dùng khi chạy Unit Test
