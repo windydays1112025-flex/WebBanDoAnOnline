@@ -10,6 +10,11 @@
 
         <div class="card-body">
 
+            @if (ViewBag.ThongBao != null)
+            {
+                <div class="alert alert-danger">@ViewBag.ThongBao</div>
+            }
+
             @using (Html.BeginForm())
             {
                 <div class="mb-3">
@@ -17,6 +22,8 @@
                     <input type="text"
                            name="HoTen"
                            value="@Model.HoTen"
+                           maxlength="100"
+                           required
                            class="form-control" />
                 </div>
 
@@ -25,6 +32,8 @@
                     <input type="email"
                            name="Email"
                            value="@Model.Email"
+                           maxlength="200"
+                           required
                            class="form-control" />
                 </div>
 
@@ -33,6 +42,8 @@
                     <input type="text"
                            name="SoDienThoai"
                            value="@Model.SoDienThoai"
+                           maxlength="15"
+                           required
                            class="form-control" />
                 </div>
 

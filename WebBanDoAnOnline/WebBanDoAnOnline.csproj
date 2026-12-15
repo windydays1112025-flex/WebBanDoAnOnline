@@ -254,8 +254,8 @@
     <Content Include="Views\DiaChi\Index.cshtml" />
     <Content Include="Views\DiaChi\Create.cshtml" />
     <Content Include="Views\GioHang\DatHang.cshtml" />
-    <Content Include="Views\AdminDanhGia\AdminDonHang\Index.cshtml" />
-    <Content Include="Views\AdminDanhGia\AdminDonHang\ChiTiet.cshtml" />
+    <Content Include="Views\AdminDonHang\Index.cshtml" />
+    <Content Include="Views\AdminDonHang\ChiTiet.cshtml" />
     <Content Include="Views\DanhGia\Create.cshtml" />
     <Content Include="Views\AdminDanhGia\Index.cshtml" />
     <Content Include="Views\AdminDanhGia\PhanHoi.cshtml" />
